@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Buddy Settings</title>
+  <link rel="stylesheet" href="settings.css" />
+</head>
+<body>
+  <main class="settings-shell">
+    <header class="header">
+      <div class="logo">💧</div>
+      <div>
+        <h1>Personalize your Water Buddy</h1>
+        <p>Make your little desktop companion yours.</p>
+      </div>
+    </header>
+
+    <section class="panel">
+      <label for="buddyName">What should we call you?</label>
+      <input id="buddyName" type="text" maxlength="30"
+        placeholder="Enter your name" autocomplete="off" />
+      <p class="hint">Your name appears in each water reminder.</p>
+    </section>
+
+    <section class="panel">
+      <label for="reminderInterval">Remind me every</label>
+      <select id="reminderInterval">
+        <option value="15">15 minutes</option>
+        <option value="30" selected>30 minutes (Default)</option>
+        <option value="45">45 minutes</option>
+        <option value="60">1 hour</option>
+        <option value="90">1 hour 30 minutes</option>
+        <option value="120">2 hours</option>
+      </select>
+      <p class="hint">Choose how often Water Buddy reminds you.</p>
+    </section>
+<section class="panel">
+  <label for="snoozeDuration">Snooze for</label>
+  <select id="snoozeDuration">
+    <option value="5">5 minutes</option>
+    <option value="10" selected>10 minutes (Default)</option>
+    <option value="15">15 minutes</option>
+    <option value="20">20 minutes</option>
+    <option value="30">30 minutes</option>
+  </select>
+  <p class="hint">Choose how long Water Buddy waits after you snooze.</p>
+</section>
+    <section class="panel avatar-panel">
+      <h2>Your avatar</h2>
+      <div class="avatar-preview-wrap">
+        <img id="avatarPreview" src="assets/reminder.png"
+          alt="Avatar preview" />
+      </div>
+      <p class="hint">
+        Upload your favourite image (up to 10 MB).
+        Supports common image formats.
+      </p>
+      <input id="avatarFile" type="file" accept="image/*" hidden />
+      <div class="button-row">
+        <button id="chooseAvatar" class="primary" type="button">
+          Choose image
+        </button>
+        <button id="resetAvatar" class="secondary" type="button">
+          Use original Water Buddy
+        </button>
+      </div>
+    </section>
+
+    <div class="footer">
+      <p id="status" role="status" aria-live="polite"></p>
+      <button id="saveChanges" class="save" type="button">
+        Save Settings
+      </button>
+    </div>
+
+    <p class="note">
+      Tip: You can open these settings anytime from the Water Buddy tray icon
+      or press Ctrl + Shift + ,.
+    </p>
+  </main>
+  <script src="settings.js"></script>
+</body>
+</html>

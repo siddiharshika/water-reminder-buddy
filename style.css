@@ -1,0 +1,171 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+#buddy {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+/* =========================================
+   MINI PIXEL CHARACTER
+   ========================================= */
+
+#character {
+  position: absolute;
+  left: 8px;
+  bottom: 2px;
+  width: 105px;
+  height: 145px;
+  object-fit: contain;
+  object-position: bottom center;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.22));
+  user-select: none;
+  -webkit-user-drag: none;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* =========================================
+   SPEECH BUBBLE
+   ========================================= */
+
+.bubble {
+  position: absolute;
+  left: 55px;
+  top: 4px;
+  width: 360px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 2px solid #171717;
+  border-radius: 7px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: -10px;
+  width: 15px;
+  height: 15px;
+  background: white;
+  border-right: 2px solid #171717;
+  border-bottom: 2px solid #171717;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.message {
+  font-weight: 800;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  color: #171717;
+  white-space: normal;
+  pointer-events: none;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+
+.actions {
+  position: absolute;
+  left: 118px;
+  bottom: 4px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+button {
+  position: relative;
+  z-index: 101;
+  width: 145px;
+  min-width: 145px;
+  height: 38px;
+  padding: 6px 10px;
+  border: 2px solid #171717;
+  border-radius: 2px;
+  font-weight: 900;
+  font-size: 11px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  font-family: inherit;
+  pointer-events: auto;
+  user-select: none;
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+#drinkBtn { background: #35e875; }
+#snoozeBtn { background: #e8eef5; }
+
+button:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.03);
+}
+
+button:active { transform: translateY(1px); }
+
+button:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+  pointer-events: auto;
+}
+
+
+/* =========================================
+   SETTINGS ACCESS
+   ========================================= */
+
+.settings-btn {
+  position: absolute;
+  top: 7px;
+  right: 10px;
+  z-index: 120;
+  width: 24px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  font-size: 12px;
+  line-height: 1;
+  visibility: hidden;
+  pointer-events: auto;
+}
+#character.custom-avatar {
+  object-fit: contain;
+  image-rendering: auto;
+  border-radius: 12px;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "water-buddy",
+  "version": "1.0.0",
+  "description": "A customizable desktop hydration companion",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^38.8.6",
+    "electron-builder": "^26.15.3"
+  },
+  "build": {
+    "appId": "com.waterbuddy.app",
+    "productName": "Water Buddy",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!*.zip"
+    ],
+    "win": {
+  "target": "nsis",
+  "signAndEditExecutable": false
+},
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Water Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="buddy" aria-label="Water Buddy reminder">
+    <section class="bubble" id="bubble">
+      <div class="message" id="message">
+        Hey there, it’s time to drink some water! 💧
+      </div>
+    </section>
+
+    <img id="character" src="assets/reminder.png"
+      alt="Water Buddy character" />
+
+    <button id="settingsBtn" class="settings-btn"
+      type="button" title="Personalize Water Buddy"
+      aria-label="Open Water Buddy settings">⚙</button>
+
+    <div class="actions">
+      <button id="drinkBtn" type="button">YES, I DRANK</button>
+      <button id="snoozeBtn" type="button">SNOOZE</button>
+    </div>
+  </main>
+  <script src="renderer.js"></script>
+</body>
+</html>
